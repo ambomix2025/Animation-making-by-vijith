@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Animation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes zoomCascade {
+            0% {
+                transform: scale(0.1);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slowRotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="bg-white p-6 sm:p-10 rounded-xl shadow-lg w-full max-w-2xl mx-auto text-center">
+        <h1 class="text-3xl font-bold mb-2 text-gray-800">HOME RANGE FACTORY</h1>
+        <h2 class="text-sm sm:text-lg mb-6 text-gray-600">APPLICATION BY VIJITH FOR MORE 9747338597</h2>
+        
+        <!-- File Upload Section -->
+        <div class="mb-6">
+            <label class="block text-gray-700 font-medium mb-2">Upload Logo</label>
+            <input type="file" id="logoUpload" accept="image/*" class="w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 focus:outline-none">
+        </div>
+
+        <!-- Preview and Animation Section -->
+        <div id="previewContainer" class="hidden mb-6">
+            <div class="mb-4">
+                <p class="text-gray-700 font-medium">Select Animation</p>
+                <div class="flex justify-center flex-wrap gap-4 mt-2">
+                    <button id="bounceBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Bounce</button>
+                    <button id="zoomCascadeBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Zoom Cascade</button>
+                    <button id="slowRotationBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Slow Rotation</button>
+                    <button id="floatingEffectBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Floating Effect</button>
+                    <button id="carouselSpinBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Carousel Spin</button>
+                    <button id="revealMaskBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Reveal Mask</button>
+                    <button id="swingVerticalBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Swing Vertical</button>
+                    <button id="pulseBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Pulse</button>
+                    <button id="popInBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Pop In</button>
+                    <button id="popOutBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Pop Out</button>
+                    <button id="dropBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Drop</button>
+                    <button id="stampImpactBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Stamp Impact</button>
+                    <button id="glitchBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Glitch</button>
+                    <button id="tunnelRevealBtn" class="bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Tunnel Reveal</button>
+                </div>
+            </div>
+
+            <!-- Animation Speed Control Section -->
+            <div class="mb-4">
+                <p class="text-gray-700 font-medium">Animation Speed</p>
+                <div class="flex items-center justify-center gap-4 mt-2">
+                    <span class="text-sm text-gray-600">Slow</span>
+                    <input type="range" id="speedControl" min="1" max="10" value="5" class="w-1/2 cursor-pointer accent-blue-500">
+                    <span class="text-sm text-gray-600">Fast</span>
+                </div>
+            </div>
+
+            <!-- Background Options Section -->
+            <div class="mb-4">
+                <p class="text-gray-700 font-medium">Select Background</p>
+                <div class="flex justify-center gap-4 mt-2">
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" id="greenScreenBg" name="backgroundOption" value="green" checked class="form-radio text-green-600">
+                        <span class="text-gray-700">Green Screen</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer">
+                        <input type="radio" id="transparentBg" name="backgroundOption" value="transparent" class="form-radio text-green-600">
+                        <span class="text-gray-700">Transparent</span>
+                    </label>
+                </div>
+            </div>
+
+
+            <div class="flex justify-center items-center mb-6 h-auto min-h-64 border-2 border-dashed border-gray-300 rounded-lg p-4">
+                <img id="logoPreview" class="max-w-full max-h-full transition-transform duration-300" src="" alt="Logo Preview">
+            </div>
+
+            <button id="generateVideoBtn" class="w-full bg-green-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-green-700 transition-colors">Generate Video</button>
+            <p id="message" class="mt-4 text-sm text-gray-600"></p>
+        </div>
+
+        <!-- Video and Download Section -->
+        <div id="videoSection" class="hidden mt-8">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">Video Preview</h2>
+            <video id="videoPreview" class="w-full rounded-lg shadow-md" controls></video>
+            <a id="downloadLink" class="hidden mt-4 inline-block bg-purple-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-purple-700 transition-colors" download="animated_logo.mp4">Download Video</a>
+        </div>
+    </div>
+
+    <script>
+        const logoUpload = document.getElementById('logoUpload');
+        const logoPreview = document.getElementById('logoPreview');
+        const bounceBtn = document.getElementById('bounceBtn');
+        const zoomCascadeBtn = document.getElementById('zoomCascadeBtn');
+        const slowRotationBtn = document.getElementById('slowRotationBtn');
+        const floatingEffectBtn = document.getElementById('floatingEffectBtn');
+        const carouselSpinBtn = document.getElementById('carouselSpinBtn');
+        const revealMaskBtn = document.getElementById('revealMaskBtn');
+        const swingVerticalBtn = document.getElementById('swingVerticalBtn');
+        const pulseBtn = document.getElementById('pulseBtn');
+        const popInBtn = document.getElementById('popInBtn');
+        const popOutBtn = document.getElementById('popOutBtn');
+        const dropBtn = document.getElementById('dropBtn');
+        const stampImpactBtn = document.getElementById('stampImpactBtn');
+        const glitchBtn = document.getElementById('glitchBtn');
+        const tunnelRevealBtn = document.getElementById('tunnelRevealBtn');
+        const generateVideoBtn = document.getElementById('generateVideoBtn');
+        const videoSection = document.getElementById('videoSection');
+        const videoPreview = document.getElementById('videoPreview');
+        const downloadLink = document.getElementById('downloadLink');
+        const previewContainer = document.getElementById('previewContainer');
+        const message = document.getElementById('message');
+        const greenScreenBg = document.getElementById('greenScreenBg');
+        const transparentBg = document.getElementById('transparentBg');
+        const speedControl = document.getElementById('speedControl');
+
+        let animationType = '';
+        let mediaRecorder;
+        let recordedChunks = [];
+        let canvas, ctx;
+        let animationFrameId;
+
+        // Function to handle logo file upload
+        logoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    logoPreview.src = event.target.result;
+                    previewContainer.classList.remove('hidden');
+                    videoSection.classList.add('hidden');
+                    downloadLink.classList.add('hidden');
+                    logoPreview.className = 'max-w-full max-h-full transition-transform duration-300'; // Reset animation
+                    animationType = '';
+                    message.textContent = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Event listeners for animation buttons
+        function resetAnimations() {
+            logoPreview.classList.remove('bounce-animation', 'zoom-cascade-animation', 'slow-rotate-animation');
+        }
+
+        bounceBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'bounce';
+            }
+        });
+
+        zoomCascadeBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'zoom-cascade';
+            }
+        });
+
+        slowRotationBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'slow-rotation';
+            }
+        });
+
+        floatingEffectBtn.addEventListener('click', () => {
+             if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'floating';
+            }
+        });
+        
+        carouselSpinBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'carousel-spin';
+            }
+        });
+
+        revealMaskBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'reveal-mask';
+            }
+        });
+
+        swingVerticalBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'swing-vertical';
+            }
+        });
+        
+        pulseBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'pulse';
+            }
+        });
+
+        popInBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'pop-in';
+            }
+        });
+
+        popOutBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'pop-out';
+            }
+        });
+
+        dropBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'drop';
+            }
+        });
+
+        stampImpactBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'stamp-impact';
+            }
+        });
+        
+        glitchBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'glitch';
+            }
+        });
+        
+        tunnelRevealBtn.addEventListener('click', () => {
+            if (logoPreview.src) {
+                resetAnimations();
+                animationType = 'tunnel-reveal';
+            }
+        });
+
+        // Function to create and start the video recording
+        generateVideoBtn.addEventListener('click', () => {
+            if (!logoPreview.src) {
+                message.textContent = "Please select a logo image to start.";
+                return;
+            }
+            if (!animationType) {
+                message.textContent = "Please select an animation to generate a video.";
+                return;
+            }
+
+            message.textContent = "Generating video, please wait...";
+            generateVideoBtn.disabled = true;
+
+            // Use a temporary canvas to record the animation
+            // Set canvas size for Full HD (1080p) video
+            canvas = document.createElement('canvas');
+            canvas.width = 1920;
+            canvas.height = 1080;
+            ctx = canvas.getContext('2d');
+
+            const logoImg = new Image();
+            logoImg.src = logoPreview.src;
+            
+            logoImg.onload = () => {
+                let mimeType = 'video/webm'; // Default mime type for green screen
+                if (transparentBg.checked) {
+                    // Use a mime type with alpha channel support for transparency
+                    // Note: Not all browsers/players fully support transparent videos.
+                    if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
+                        mimeType = 'video/webm;codecs=vp9';
+                    } else {
+                        message.textContent = "Your browser does not support transparent video format. Please use the Green Screen option.";
+                        generateVideoBtn.disabled = false;
+                        return;
+                    }
+                }
+
+                const stream = canvas.captureStream(30); // 30 FPS
+                mediaRecorder = new MediaRecorder(stream, { mimeType: mimeType });
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        recordedChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(recordedChunks, { type: mimeType });
+                    const videoURL = URL.createObjectURL(blob);
+                    videoPreview.src = videoURL;
+                    videoSection.classList.remove('hidden');
+                    downloadLink.href = videoURL;
+                    downloadLink.classList.remove('hidden');
+                    
+                    message.textContent = "Video is ready!";
+                    generateVideoBtn.disabled = false;
+                    recordedChunks = [];
+                    // Reset the animation on the preview image after recording
+                    logoPreview.className = 'max-w-full max-h-full transition-transform duration-300';
+                };
+
+                mediaRecorder.start();
+                startAnimationLoop(img);
+            };
+        });
+        
+        // The core animation loop for recording
+        function startAnimationLoop(img) {
+            const staticDuration = 3000; // 3 seconds
+            const popUpDuration = 500; // 0.5 seconds for pop up effect
+            const speedValue = parseInt(speedControl.value, 10);
+            
+            const animationDuration = 10000 - (speedValue - 1) * (8000 / 9);
+            const totalDuration = (animationType === 'pop-out') ? animationDuration : animationDuration + staticDuration;
+            const startTime = Date.now();
+            
+            function animate() {
+                const elapsedTime = Date.now() - startTime;
+
+                if (elapsedTime > totalDuration) {
+                    mediaRecorder.stop();
+                    cancelAnimationFrame(animationFrameId);
+                    return;
+                }
+                
+                if (transparentBg.checked) {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                } else {
+                    ctx.fillStyle = '#00ff00';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+                
+                let logoDrawWidth, logoDrawHeight;
+                const canvasAspectRatio = canvas.width / canvas.height;
+                const logoAspectRatio = img.width / img.height;
+
+                if (logoAspectRatio > canvasAspectRatio) {
+                    logoDrawWidth = canvas.width;
+                    logoDrawHeight = canvas.width / logoAspectRatio;
+                } else {
+                    logoDrawWidth = canvas.height * logoAspectRatio;
+                    logoDrawHeight = canvas.height;
+                }
+                
+                let x = (canvas.width - logoDrawWidth) / 2;
+                let y = (canvas.height - logoDrawHeight) / 2;
+
+                if (elapsedTime <= animationDuration) {
+                    const progress = elapsedTime / animationDuration;
+
+                    if (animationType === 'bounce') {
+                        const bounceFactor = Math.sin(elapsedTime / 500 * Math.PI) * 20;
+                        ctx.drawImage(img, x, y + bounceFactor, logoDrawWidth, logoDrawHeight);
+
+                    } else if (animationType === 'zoom-cascade') {
+                        const scale = Math.min(1, progress);
+                        const drawWidth = logoDrawWidth * scale;
+                        const drawHeight = logoDrawHeight * scale;
+                        const drawX = (canvas.width - drawWidth) / 2;
+                        const drawY = (canvas.height - drawHeight) / 2;
+                        ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
+
+                    } else if (animationType === 'slow-rotation') {
+                        const rotation = progress * 2 * Math.PI;
+                        ctx.save();
+                        ctx.translate(canvas.width / 2, canvas.height / 2);
+                        ctx.rotate(rotation);
+                        ctx.drawImage(img, -logoDrawWidth / 2, -logoDrawHeight / 2, logoDrawWidth, logoDrawHeight);
+                        ctx.restore();
+                    
+                    } else if (animationType === 'floating') {
+                        const scale = 0.1 + progress * 0.9;
+                        const rotation = Math.sin(progress * Math.PI * 2) * 0.1;
+                        const horizontalOffset = Math.sin(progress * Math.PI * 2) * 200;
+
+                        const currentWidth = logoDrawWidth * scale;
+                        const currentHeight = logoDrawHeight * scale;
+                        
+                        ctx.save();
+                        ctx.translate(canvas.width / 2 + horizontalOffset, canvas.height / 2);
+                        ctx.rotate(rotation);
+                        ctx.drawImage(img, -currentWidth / 2, -currentHeight / 2, currentWidth, currentHeight);
+                        ctx.restore();
+
+                    } else if (animationType === 'carousel-spin') {
+                        const rotation = progress * 2 * Math.PI;
+                        
+                        const spinScale = Math.cos(rotation);
+                        const currentWidth = logoDrawWidth * Math.abs(spinScale);
+                        
+                        const drawX = (canvas.width - currentWidth) / 2;
+                        const drawY = y;
+                        
+                        ctx.drawImage(img, drawX, drawY, currentWidth, logoDrawHeight);
+                    } else if (animationType === 'reveal-mask') {
+                        // Draw the logo in the background
+                        ctx.drawImage(img, x, y, logoDrawWidth, logoDrawHeight);
+
+                        // Draw a circular "splash" mask
+                        const maskProgress = Math.min(progress * 1.5, 1);
+                        const maskRadius = maskProgress * Math.max(logoDrawWidth, logoDrawHeight) * 0.7; // Circle expands
+
+                        ctx.globalCompositeOperation = 'destination-in';
+                        ctx.beginPath();
+                        ctx.arc(canvas.width / 2, canvas.height / 2, maskRadius, 0, 2 * Math.PI);
+                        ctx.fillStyle = '#000000';
+                        ctx.fill();
+                        ctx.globalCompositeOperation = 'source-over';
+                    } else if (animationType === 'swing-vertical') {
+                        const swingY = Math.sin(progress * Math.PI * 2) * 100;
+                        ctx.drawImage(img, x, y + swingY, logoDrawWidth, logoDrawHeight);
+                    } else if (animationType === 'pulse') {
+                        const pulseScale = 1 + Math.sin(progress * Math.PI * 4) * 0.1;
+                        const currentWidth = logoDrawWidth * pulseScale;
+                        const currentHeight = logoDrawHeight * pulseScale;
+                        const currentX = (canvas.width - currentWidth) / 2;
+                        const currentY = (canvas.height - currentHeight) / 2;
+                        ctx.drawImage(img, currentX, currentY, currentWidth, currentHeight);
+                    } else if (animationType === 'pop-in') {
+                        // Logo rises from below the screen
+                        const finalY = y; // The final resting Y position
+                        const startY = canvas.height + logoDrawHeight; // Starting position below the canvas
+                        const easedProgress = 1 - Math.cos(progress * Math.PI / 2); // Easing for a smooth start
+                        const currentY = startY - (startY - finalY) * easedProgress;
+                        
+                        // Add a small bounce at the end
+                        let finalBounce = 0;
+                        if (progress > 0.9) {
+                            const bounceProgress = (progress - 0.9) / 0.1;
+                            finalBounce = Math.sin(bounceProgress * Math.PI) * 20;
+                        }
+                        
+                        ctx.drawImage(img, x, currentY + finalBounce, logoDrawWidth, logoDrawHeight);
+                    } else if (animationType === 'pop-out') {
+                        const popProgress = progress;
+                        const popScale = 1 + Math.sin(popProgress * Math.PI) * 0.2;
+                        const finalScale = 1 - popProgress;
+                        const currentWidth = logoDrawWidth * finalScale;
+                        const currentHeight = logoDrawHeight * finalScale;
+                        const currentX = (canvas.width - currentWidth) / 2;
+                        const currentY = (canvas.height - currentHeight) / 2;
+                        ctx.globalAlpha = 1 - progress;
+                        ctx.drawImage(img, currentX, currentY, currentWidth, currentHeight);
+                        ctx.globalAlpha = 1; // Reset opacity
+                    } else if (animationType === 'drop') {
+                        const dropProgress = Math.min(progress * 1.5, 1);
+                        const dropY = -logoDrawHeight + (canvas.height / 2 + logoDrawHeight / 2) * dropProgress;
+                        const dropFactor = Math.sin(dropProgress * Math.PI * 2) * 20;
+                        ctx.drawImage(img, x, dropY + dropFactor, logoDrawWidth, logoDrawHeight);
+                    } else if (animationType === 'stamp-impact') {
+                        const finalY = y;
+                        const fallProgress = Math.pow(progress, 2); // Easing function for a more natural fall
+                        const currentY = finalY - (canvas.height * 0.8 * (1 - fallProgress));
+
+                        let finalScaleX = 1;
+                        let finalScaleY = 1;
+
+                        // Add a subtle squish and rebound effect at the end
+                        if (progress > 0.8) {
+                            const impactProgress = (progress - 0.8) / 0.2;
+                            finalScaleX = 1 + Math.sin(impactProgress * Math.PI) * 0.1;
+                            finalScaleY = 1 - Math.sin(impactProgress * Math.PI) * 0.1;
+                        }
+
+                        const currentWidth = logoDrawWidth * finalScaleX;
+                        const currentHeight = logoDrawHeight * finalScaleY;
+                        const currentX = (canvas.width - currentWidth) / 2;
+                        
+                        ctx.drawImage(img, currentX, currentY, currentWidth, currentHeight);
+                    } else if (animationType === 'glitch') {
+                        // Draw a slightly glitched version of the logo
+                        if (Math.random() < 0.2) { // Random chance for a glitch to occur
+                            ctx.drawImage(img, x + (Math.random() - 0.5) * 50, y + (Math.random() - 0.5) * 50, logoDrawWidth, logoDrawHeight);
+                        } else {
+                            ctx.drawImage(img, x, y, logoDrawWidth, logoDrawHeight);
+                        }
+                    } else if (animationType === 'tunnel-reveal') {
+                        const tunnelScale = progress * 1.5; // Scale up to 150%
+                        const currentWidth = logoDrawWidth * tunnelScale;
+                        const currentHeight = logoDrawHeight * tunnelScale;
+                        const currentX = (canvas.width - currentWidth) / 2;
+                        const currentY = (canvas.height - currentHeight) / 2;
+                        
+                        ctx.drawImage(img, currentX, currentY, currentWidth, currentHeight);
+                    }
+                } else {
+                    // Static period begins
+                    const staticTime = elapsedTime - animationDuration;
+                    if (animationType === 'reveal-mask' || animationType === 'pop-in') {
+                        if (staticTime <= popUpDuration) {
+                            // POP UP animation for reveal-mask and pop-in
+                            const popUpProgress = staticTime / popUpDuration;
+                            const popUpScale = 1 + Math.sin(popUpProgress * Math.PI) * 0.2; // Scales from 1 to 1.2 and back to 1
+                            
+                            const currentWidth = logoDrawWidth * popUpScale;
+                            const currentHeight = logoDrawHeight * popUpScale;
+                            const currentX = (canvas.width - currentWidth) / 2;
+                            const currentY = (canvas.height - currentHeight) / 2;
+                            
+                            ctx.drawImage(img, currentX, currentY, currentWidth, currentHeight);
+                        } else {
+                            // Final static state
+                            ctx.drawImage(img, x, y, logoDrawWidth, logoDrawHeight);
+                        }
+                    } else {
+                        // Final static state for all other animations
+                        ctx.drawImage(img, x, y, logoDrawWidth, logoDrawHeight);
+                    }
+                }
+
+                animationFrameId = requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+    </script>
+</body>
+</html>
